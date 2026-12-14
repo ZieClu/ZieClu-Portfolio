@@ -1,0 +1,128 @@
+:root {
+  --navy: #525b80;
+  --grey: #9e9dbd;
+  --lilac: #c4abc3;
+  --pink: #df96a1;
+  --blue: #a3b1cf;
+  --night: #1b1e3a;
+  --cream: #f3e3c3;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  cursor: url('/cursor.svg') 4 4, auto;
+}
+
+button,
+a {
+  cursor: url('/cursor-hover.svg') 4 4, pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Courier New', monospace;
+  color: var(--cream);
+  background:
+    linear-gradient(rgb(27 30 58 / 0.55), rgb(27 30 58 / 0.55)),
+    url('/images/room.png') center / cover fixed,
+    linear-gradient(var(--navy), var(--night));
+}
+
+#intro {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem;
+  text-align: center;
+  background: rgb(27 30 58 / 0.65);
+  transition: opacity 0.6s;
+}
+
+#intro.leaving {
+  opacity: 0;
+}
+
+#typed {
+  min-height: 3em;
+  font-size: clamp(1.2rem, 4vw, 2rem);
+}
+
+#typed::after {
+  content: '▌';
+  color: var(--pink);
+  animation: blink 1s steps(1) infinite;
+}
+
+/* round button with two pause bars */
+#enter {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: none;
+  border-radius: 50%;
+  background: var(--pink);
+}
+
+#enter::before {
+  content: '';
+  width: 22px;
+  height: 26px;
+  border-inline: 7px solid var(--night);
+}
+
+#enter:disabled {
+  visibility: hidden; /* keeps its space, so the text doesn't jump */
+}
+
+#site {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+  animation: fade-in 0.8s;
+}
+
+#music-toggle {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--lilac);
+  border-radius: 999px;
+  background: var(--night);
+  color: var(--cream);
+  font: inherit;
+}
+
+.sparkle {
+  position: fixed;
+  z-index: 10;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

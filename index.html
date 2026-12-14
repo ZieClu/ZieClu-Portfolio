@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Portfolio</title>
+  </head>
+  <body>
+    <div id="intro">
+      <h1 id="typed"></h1>
+      <button id="enter" type="button" aria-label="Enter the site and play music" disabled></button>
+    </div>
+
+    <main id="site" hidden>
+      <h1>Hi, I'm Your Name</h1>
+      <p>Developer. Coffee, code and lofi.</p>
+    </main>
+
+    <button id="music-toggle" type="button" hidden></button>
+    <audio id="bgm" src="/audio/lofi.mp3" loop preload="auto"></audio>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
