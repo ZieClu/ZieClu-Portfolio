@@ -31,7 +31,7 @@ body {
   color: var(--cream);
   background:
     linear-gradient(rgb(27 30 58 / 0.55), rgb(27 30 58 / 0.55)),
-    url('/images/room.png') center / cover fixed,
+    url('/images/room.gif') center / cover fixed,
     linear-gradient(var(--navy), var(--night));
 }
 
