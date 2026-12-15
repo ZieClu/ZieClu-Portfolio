@@ -3,7 +3,7 @@ export function setupMusic(audio: HTMLAudioElement, toggle: HTMLButtonElement) {
 
   const play = () => audio.play().catch((err) => console.warn('Music could not start:', err))
   const label = () => {
-    toggle.textContent = audio.paused ? '♪ play' : '♪ pause'
+    toggle.textContent = audio.paused ? '[ MUSIC: OFF ]' : '[ MUSIC: ON ]'
   }
 
   audio.addEventListener('play', label)

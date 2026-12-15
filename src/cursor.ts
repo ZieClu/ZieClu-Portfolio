@@ -10,8 +10,8 @@ export function sparkleTrail(gap = 45) {
 
     const sparkle = document.createElement('span')
     sparkle.className = 'sparkle'
-    sparkle.style.left = `${e.clientX + 10}px`
-    sparkle.style.top = `${e.clientY + 14}px`
+    sparkle.style.left = `${e.clientX}px`
+    sparkle.style.top = `${e.clientY}px`
     sparkle.style.background = COLORS[Math.floor(Math.random() * COLORS.length)]
     document.body.append(sparkle)
 
